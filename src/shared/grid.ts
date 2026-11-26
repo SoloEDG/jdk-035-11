@@ -26,3 +26,7 @@ export function facingBetween(from: Cell, to: Cell): Direction {
   if (from.x > to.x) return "west";
   return from.y < to.y ? "south" : "north";
 }
+
+export function cellLabel(cell: Cell) {
+  return `${String.fromCharCode(65 + cell.y)}${cell.x + 1}`;
+}

@@ -6,7 +6,9 @@ import { keyboardIntent, PlayerControls } from "@/features/player";
 import { PatrolPanel } from "@/features/patrol";
 import { AlertPanel, visibleCells } from "@/features/alert";
 import { EventLog, MissionPanel, phaseLabels } from "@/features/mission";
+import { FerryPanel } from "@/features/ferry";
 import type { Command, Stance } from "@/shared/world";
+import { previewFerry } from "./preview";
 import { applyCommand, startSession } from "./session";
 
 const session = shallowRef(startSession());
@@ -15,6 +17,8 @@ const mapGuards = computed(() => session.value.guards.map((guard) => ({
   id: guard.route.id, cell: guard.cell, facing: guard.facing, mode: guard.mode, target: guard.target
 })));
 const visibility = computed(() => visibleCells(archive, mapGuards.value));
+const ferry = computed(() => previewFerry(session.value));
+const cargoCore = computed(() => session.value.objective.securedAt !== null && session.value.ferry.rider?.kind === "player");
 
 function send(command: Command) {
   session.value = applyCommand(session.value, command);
@@ -52,13 +56,14 @@ onUnmounted(() => window.removeEventListener("keydown", onKeydown));
     <div class="workspace-columns">
       <section class="board" aria-label="行动区">
         <SceneMap :level="archive" :player="session.actor" :guards="mapGuards" :visibility="visibility"
-          :secured="session.objective.securedAt !== null" />
+          :secured="session.objective.securedAt !== null" :ferry="session.ferry" />
         <MapLegend />
         <PlayerControls :actor="session.actor" :finished="finished" @command="send" @stance="setStance" />
         <p v-if="finished" class="outcome" :class="session.objective.phase" role="status">{{ phaseLabels[session.objective.phase] }}</p>
       </section>
       <aside class="telemetry" aria-label="任务情报">
         <MissionPanel :objective="session.objective" />
+        <FerryPanel :preview="ferry" :cargo-core="cargoCore" />
         <AlertPanel :readings="session.readings" />
         <PatrolPanel :guards="session.guards" />
         <EventLog :events="session.log" />

@@ -1,12 +1,18 @@
 import type { Cell, Direction } from "./grid";
 
-export type Terrain = "floor" | "wall" | "shelf" | "metal" | "mat";
+export type Terrain = "floor" | "wall" | "shelf" | "metal" | "mat" | "water";
 
 export interface GuardRoute {
   readonly id: string;
   readonly label: string;
   readonly facing: Direction;
   readonly points: readonly Cell[];
+}
+
+export interface FerryRoute {
+  readonly id: string;
+  readonly label: string;
+  readonly track: readonly Cell[];
 }
 
 export interface Level {
@@ -18,7 +24,10 @@ export interface Level {
   readonly objective: Cell;
   readonly exit: Cell;
   readonly routes: readonly GuardRoute[];
+  readonly ferry: FerryRoute;
 }
+
+export type FerryRider = { readonly kind: "player" } | { readonly kind: "guard"; readonly id: string };
 
 export type Stance = "crouch" | "walk" | "dash";
 export type Command = { type: "move"; direction: Direction } | { type: "wait" };

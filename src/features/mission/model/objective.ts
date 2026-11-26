@@ -6,10 +6,15 @@ export interface Objective {
   readonly securedAt: number | null;
 }
 
-export function markObjective(level: Level, current: Objective, trace: readonly Cell[], caught: boolean, turn: number): Objective {
+/**
+ * Only cells the player actually sets foot on count. Riding the ferry past the
+ * exit — even right by it — is not "coming ashore", so the core keeps its
+ * pending-extraction state until the player truly steps onto the exit.
+ */
+export function markObjective(level: Level, current: Objective, ashore: readonly Cell[], caught: boolean, turn: number): Objective {
   if (caught) return { ...current, phase: "caught" };
   let next = current;
-  for (const cell of trace) {
+  for (const cell of ashore) {
     if (next.phase === "retrieve" && sameCell(cell, level.objective)) next = { phase: "extract", securedAt: turn };
     if (next.phase === "extract" && sameCell(cell, level.exit)) return { ...next, phase: "escaped" };
   }

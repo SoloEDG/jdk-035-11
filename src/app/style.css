@@ -46,6 +46,15 @@ h1 { font: 700 29px/1.2 "Barlow Condensed", "PingFang SC", sans-serif; }
 .shelf-lines { position: absolute; inset: 13%; background: repeating-linear-gradient(90deg, #87917a 0 2px, #4a594d 2px 4px, #6d7967 4px 7px); }
 .metal { background: repeating-linear-gradient(45deg,#354143 0 3px,#2d383b 3px 7px); }
 .mat { background: repeating-linear-gradient(0deg,#303e33 0 2px,#3c4c3c 2px 3px); }
+.tile.water { background: repeating-linear-gradient(160deg,#1d3a44 0 4px,#1a2f3c 4px 8px); border-color: #2c4a56; }
+.tile.track { box-shadow: inset 0 0 0 1px #4a5a48; }
+.track-lines { position: absolute; inset: 42% 8%; background: repeating-linear-gradient(90deg, #6d7967 0 2px, transparent 2px 6px); border-top: 1px solid #6d7967; border-bottom: 1px solid #6d7967; opacity: .8; }
+.ferry-platform { position: absolute; inset: 12%; z-index: 1; display: grid; place-items: center; }
+.ferry-platform .hull { position: absolute; inset: 0; background: #7a6a4d; border: 2px solid #a8946a; border-radius: 22%; box-shadow: 0 0 6px #00000088, inset 0 0 0 2px #5a4d38; }
+.ferry-platform.occupied .hull { border-color: #d8c08a; }
+.ferry-platform::after { content: ""; position: absolute; width: 0; height: 0; top: 50%; left: 50%; border: 4px solid transparent; border-bottom-color: #d8c08a; transform: translate(-50%,-50%) rotate(var(--heading)) translateY(-16px); }
+.ferry-ghost { position: absolute; inset: 20%; display: grid; place-items: center; opacity: .55; }
+.ferry-ghost .ghost-indicator { width: 70%; height: 70%; color: #a8946a; transform: rotate(var(--heading)); }
 .tile.in-sight::before { content: ""; position: absolute; inset: 0; background: #cc754946; box-shadow: inset 0 0 0 1px #ba79534f; }
 .tile-icon { width: 69%; height: 69%; position: absolute; color: var(--lime); stroke-width: 1.5; }
 .objective-marker { filter: drop-shadow(0 0 5px #dcf38983); }
@@ -68,6 +77,21 @@ h1 { font: 700 29px/1.2 "Barlow Condensed", "PingFang SC", sans-serif; }
 .player-token { border-radius: 50%; background: var(--cyan); }
 .guard-token { background: var(--warn); border-radius: 3px; }
 .sight-token { background: #754b3c; border: 1px solid #b37357; }
+.legend-token.water { background: #1d3a44; border: 1px solid #2c4a56; }
+.ferry-position { display: inline-flex; align-items: center; gap: 4px; color: var(--cyan); font-size: 12px; }
+.ferry-status { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 12px; }
+.ferry-token { display: inline-flex; align-items: center; gap: 6px; color: #d8c08a; }
+.ferry-cargo { color: var(--lime); border: 1px solid var(--edge); padding: 1px 6px; font-size: 11px; }
+.ferry-actions { display: grid; gap: 6px; margin-top: 12px; font-size: 12px; }
+.ferry-actions li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: center; gap: 7px; color: var(--muted); }
+.ferry-actions .action-key { display: grid; place-items: center; width: 18px; height: 18px; border: 1px solid var(--edge); color: var(--cyan); }
+.ferry-actions .action-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; white-space: nowrap; }
+.ferry-actions .reachable .action-tag { color: var(--lime); }
+.ferry-actions .collides .action-tag { color: var(--warn); }
+.ferry-actions .collides .action-label { color: var(--warn); }
+.ferry-actions .invalid { opacity: .55; }
+.ferry-actions .invalid-tag { color: var(--muted); }
+.ferry-hint { margin-top: 12px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .controls { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 9px 16px; padding-top: 12px; }
 .controls fieldset { min-inline-size: 0; display: flex; padding: 0; margin: 0; border: 0; gap: 5px; }
 .controls button { min-height: 44px; min-width: 44px; padding: 0 10px; border: 1px solid var(--edge); background: var(--panel); display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; }
